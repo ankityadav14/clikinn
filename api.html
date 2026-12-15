@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#090a0a" />
+    <title>API · Clikinn</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/docs-pages.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/docs-type.css" />
+  </head>
+  <body class="docs-page api-reference-page">
+    <header class="site-header docs-header">
+      <a class="brand" href="index.html#home" aria-label="Clikinn home"
+        ><img src="assets/clikinn-on-dark.webp" alt="Clikinn"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#product">Product</a
+        ><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a
+        ><a href="docs.html">Docs</a
+        ><a href="api.html" class="nav-current" aria-current="page">API</a>
+      </nav>
+      <div class="header-actions">
+        <a class="text-link" href="index.html#login">Sign in</a
+        ><a class="button button-small button-light" href="index.html#signup"
+          >Start free trial <span>→</span></a
+        >
+      </div>
+      <button
+        class="menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+
+    <div class="api-doc-shell">
+      <aside class="api-sidebar" aria-label="API navigation">
+        <div class="api-sidebar-intro">
+          Keep agent statuses in sync<br />with your system<br /><br />Log
+          missed calls and<br />voicemails as tasks
+        </div>
+        <div class="api-side-group">
+          <h2>API</h2>
+          <a class="active" href="#introduction">Introduction</a>
+          <div class="api-subnav">
+            <a href="#quick-start">Quick start</a
+            ><a href="#reference">Reference</a>
+          </div>
+          <a href="#authentication">Authentication</a
+          ><a href="#requests">Requests and lists</a
+          ><a href="#errors">Errors and limits</a
+          ><a href="webhooks.html">Webhooks</a><a href="#objects">Objects</a>
+        </div>
+        <div class="api-side-group">
+          <h2>WEB SDK</h2>
+          <a href="#sdk-introduction">Introduction</a
+          ><a href="#starter-project">Starter project</a
+          ><a href="#ready-made-phone">Ready-made phone</a
+          ><a href="#phone-screen">Your own phone screen</a
+          ><a href="#token-endpoint">Your token endpoint</a
+          ><a href="#recipes">Recipes</a>
+        </div>
+        <div class="api-sidebar-help">
+          Need help?
+          <a href="index.html#contact">Write to support@clikinn.com</a>
+        </div>
+      </aside>
+
+      <main class="api-content-layout">
+        <article class="api-content">
+          <section id="introduction" class="api-intro-section">
+            <div class="api-kicker">API</div>
+            <h1>The Clikinn API</h1>
+            <p class="api-intro-copy">
+              Connect your CRM, helpdesk or your own code: read call history and
+              recordings, start calls, keep contacts and tickets in step, and be
+              told the moment a call rings or ends.
+            </p>
+            <div class="api-base-actions">
+              <div class="api-base-row">
+                <span>Base URL</span><code>https://api.clikinn.example/v1</code
+                ><button
+                  class="copy-code"
+                  type="button"
+                  data-copy="https://api.clikinn.example/v1"
+                  aria-label="Copy base URL"
+                >
+                  ▢
+                </button>
+              </div>
+              <a class="api-openapi-button" href="#reference"
+                ><span aria-hidden="true">↓</span> OpenAPI spec</a
+              >
+            </div>
+            <p class="api-small-note">
+              Import the OpenAPI spec into Postman, Insomnia or a code
+              generator.
+            </p>
+          </section>
+
+          <section id="quick-start" class="api-section">
+            <h2>Quick start</h2>
+            <div class="api-step">
+              <span class="step-number">1</span>
+              <div>
+                <h3>Create an API key</h3>
+                <p>
+                  In your portal, go to
+                  <b>Settings → Developers → API keys</b> and press
+                  <b>Create key</b>. Copy it — it is shown once. See
+                  <a href="#authentication">Authentication</a>.
+                </p>
+              </div>
+            </div>
+            <div class="api-code-block">
+              <div class="api-code-toolbar">
+                <span>Terminal · cURL</span
+                ><button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>curl https://api.clikinn.example/v1/me \
+  -H "Authorization: Bearer $CLIKINN_API_KEY"</code></pre>
+            </div>
+            <div class="api-step">
+              <span class="step-number">2</span>
+              <div>
+                <h3>Check the key</h3>
+                <p>
+                  Verify that the key is valid and that your account has API
+                  access.
+                </p>
+              </div>
+            </div>
+            <div class="api-code-block">
+              <div class="api-code-toolbar">
+                <span>Terminal · cURL</span
+                ><button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>curl https://api.clikinn.example/v1/me \
+  -H "Authorization: Bearer $CLIKINN_API_KEY"</code></pre>
+            </div>
+            <div class="api-step">
+              <span class="step-number">3</span>
+              <div>
+                <h3>Read today's calls</h3>
+                <p>
+                  Fetch recent calls for your workspace and use the response to
+                  update your CRM.
+                </p>
+              </div>
+            </div>
+            <div class="api-code-block">
+              <div class="api-code-toolbar">
+                <span>Terminal · cURL</span
+                ><button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>curl "https://api.clikinn.example/v1/calls?from=today" \
+  -H "Authorization: Bearer $CLIKINN_API_KEY"</code></pre>
+            </div>
+            <div class="api-step">
+              <span class="step-number">4</span>
+              <div>
+                <h3>Hear about new calls</h3>
+                <p>
+                  Add a webhook under
+                  <b>Settings › Developers › Webhooks</b> for
+                  <code>call.ringing</code> and <code>call.ended</code>. See
+                  <a href="webhooks.html">Webhooks</a>.
+                </p>
+              </div>
+            </div>
+            <div class="api-info-card">
+              <b>Calls in your own web page?</b>
+              <p>
+                The API does not start calls on agent's phone but can carry the
+                voice. To build your own phone: read
+                <a href="#sdk-introduction">Introduction</a>,
+                <a href="#starter-project">Starter project</a>, use the Web SDK
+                with the same API key.
+              </p>
+            </div>
+            <div class="api-info-card">
+              <b>Version is stable</b>
+              <p>
+                Fields are only ever added - nothing is renamed or removed - so
+                code written today keeps working.
+              </p>
+            </div>
+          </section>
+
+          <section id="reference" class="api-section api-reference-section">
+            <h2>Reference</h2>
+            <div class="api-resource-grid">
+              <a class="api-resource-card" href="#authentication"
+                ><span class="resource-head"><b>Your key</b><i>↗</i></span>
+                <p>
+                  Which key, which portal key belongs to, scopes, and how to
+                  rotate it.
+                </p>
+                <div class="method-list"><em class="get">GET</em></div></a
+              >
+              <a class="api-resource-card" href="#calls"
+                ><span class="resource-head"><b>Calls</b><i>↗</i></span>
+                <p>Call history, single calls, their recordings, and more.</p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="post">POST</em
+                  ><em class="get">GET</em><em class="patch">PATCH</em
+                  ><em class="delete">DEL</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#live-call-control"
+                ><span class="resource-head"
+                  ><b>Live call control</b><i>↗</i></span
+                >
+                <p>
+                  Act on a call that is happening now: transfer it, hang up,
+                  join two calls, park the caller, or listen in. The same as the
+                  buttons in the phone and in Live monitoring - history and
+                  tickets follow.
+                </p>
+                <div class="method-list">
+                  <em class="post">POST</em><em class="post">POST</em
+                  ><em class="post">POST</em><em class="post">POST</em
+                  ><em class="get">GET</em><em class="post">POST</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#contacts"
+                ><span class="resource-head"><b>Contacts</b><i>↗</i></span>
+                <p>
+                  Your address book. Look a caller up by number, keep contacts
+                  in step with your CRM, add and change them.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="get">GET</em
+                  ><em class="get">GET</em><em class="post">POST</em
+                  ><em class="patch">PATCH</em><em class="delete">DEL</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#companies"
+                ><span class="resource-head"><b>Companies</b><i>↗</i></span>
+                <p>
+                  The businesses your contacts work for. A call from a company's
+                  main line is matched to it.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="get">GET</em
+                  ><em class="post">POST</em><em class="patch">PATCH</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#tickets"
+                ><span class="resource-head"><b>Tickets</b><i>↗</i></span>
+                <p>
+                  Every customer call opens or joins a ticket. Read them, open
+                  your own, change their status and add notes.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="get">GET</em
+                  ><em class="post">POST</em><em class="patch">PATCH</em
+                  ><em class="post">POST</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#agents"
+                ><span class="resource-head"><b>Agents</b><i>↗</i></span>
+                <p>
+                  One person and where they are right now, setting their status,
+                  their do not disturb and forwarding, and the number their
+                  calls leave on.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="put">PUT</em
+                  ><em class="get">GET</em><em class="get">GET</em
+                  ><em class="patch">PATCH</em><em class="get">GET</em
+                  ><em class="patch">PATCH</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#people"
+                ><span class="resource-head"
+                  ><b>People and roles</b><i>↗</i></span
+                >
+                <p>
+                  Add people, change their role or extension, switch them off -
+                  an HR system or SSO keeping the portal in step - and the roles
+                  you can give them.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="post">POST</em
+                  ><em class="patch">PATCH</em><em class="delete">DEL</em
+                  ><em class="post">POST</em><em class="get">GET</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#queues"
+                ><span class="resource-head"
+                  ><b>Queues and groups</b><i>↗</i></span
+                >
+                <p>
+                  Queues hold callers until someone is free and groups of people
+                  ring at once. Get queue status and membership.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="get">GET</em
+                  ><em class="patch">PATCH</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#phone-numbers"
+                ><span class="resource-head"><b>Phone numbers</b><i>↗</i></span>
+                <p>
+                  See which numbers their calls go in or out on, whether they
+                  are attached, and where they forward.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="get">GET</em
+                  ><em class="patch">PATCH</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#ivr"
+                ><span class="resource-head"><b>IVR menus</b><i>↗</i></span>
+                <p>
+                  Press 1 for sales? Get the options callers hear, which keys
+                  call which team, and how the menu is wired.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="get">GET</em
+                  ><em class="patch">PATCH</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#schedules"
+                ><span class="resource-head"
+                  ><b>Schedules and blacklist</b><i>↗</i></span
+                >
+                <p>
+                  Opening hours including holidays, the callers blocked, and the
+                  numbers they can never reach.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="get">GET</em
+                  ><em class="post">POST</em><em class="delete">DEL</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#audio-library"
+                ><span class="resource-head"><b>Audio library</b><i>↗</i></span>
+                <p>
+                  Greetings, menus, prompts and hold music. Used by IVR menus,
+                  queues, campaigns and in the phone.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="post">POST</em
+                  ><em class="get">GET</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#voicemail"
+                ><span class="resource-head"
+                  ><b>Voicemail and callbacks</b><i>↗</i></span
+                >
+                <p>
+                  Messages callers left, and the customers who still owe a call.
+                  They are two-way: one waiting in a list, a missed call needing
+                  answering.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="post">POST</em
+                  ><em class="patch">PATCH</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#campaigns"
+                ><span class="resource-head"><b>Campaigns</b><i>↗</i></span>
+                <p>
+                  Call a list at a pace your team can answer: preview,
+                  progressive or predictive. Plan with campaigns only where GETs
+                  are available.
+                </p>
+                <div class="method-list">
+                  <em class="get">GET</em><em class="post">POST</em
+                  ><em class="patch">PATCH</em>
+                </div></a
+              >
+              <a class="api-resource-card" href="#statistics"
+                ><span class="resource-head"><b>Statistics</b><i>↗</i></span>
+                <p>
+                  The same figures as Reports and Live queues - for your own
+                  dashboards. Roll up weekly and a team lead's key views that
+                  the target's figures only.
+                </p>
+                <div class="method-list"><em class="get">GET</em></div></a
+              >
+              <a class="api-resource-card" href="#sdk-introduction"
+                ><span class="resource-head"
+                  ><b>Web SDK tokens</b><i>↗</i></span
+                >
+                <p>
+                  Your server asks for a short-lived token for one agent and
+                  hands it to the page that runs the Web SDK - the page never
+                  sees your API key.
+                </p>
+                <div class="method-list"><em class="post">POST</em></div></a
+              >
+            </div>
+            <div class="api-note-bottom">
+              API availability, methods and permissions depend on your Clikinn
+              workspace. Confirm the production API specification before
+              implementing an integration.
+            </div>
+          </section>
+
+          <section id="authentication" class="api-detail-section">
+            <h2>Authentication</h2>
+            <p>
+              Use a secret API key in the Authorization header for
+              server-to-server requests. Keep keys out of browser code and
+              public repositories.
+            </p>
+            <div class="api-code-block">
+              <div class="api-code-toolbar">
+                <span>HTTP</span
+                ><button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>Authorization: Bearer $CLIKINN_API_KEY</code></pre>
+            </div>
+          </section>
+          <section id="requests" class="api-detail-section">
+            <h2>Requests and lists</h2>
+            <p>
+              Send HTTPS requests and handle paginated results according to the
+              response metadata provided by your account's API.
+            </p>
+          </section>
+          <section id="errors" class="api-detail-section">
+            <h2>Errors and limits</h2>
+            <p>
+              Check HTTP status codes, validate input and retry temporary
+              failures with backoff. Confirm exact limits with your workspace
+              API specification.
+            </p>
+          </section>
+          <section id="objects" class="api-detail-section">
+            <h2>Objects</h2>
+            <p>
+              Resources represent calls, contacts, companies, tickets, agents
+              and other workspace data. Fields and permissions are
+              account-dependent.
+            </p>
+          </section>
+
+          <section id="calls" class="api-detail-section">
+            <h2>Calls</h2>
+            <p>
+              Read call history and details, including available recordings.
+            </p>
+            <div class="api-endpoint">
+              <em class="get">GET</em><code>/calls</code><span>List calls</span>
+            </div>
+            <div class="api-endpoint">
+              <em class="get">GET</em><code>/calls/{call_id}</code
+              ><span>Retrieve a call</span>
+            </div>
+          </section>
+          <section id="live-call-control" class="api-detail-section">
+            <h2>Live call control</h2>
+            <p>
+              Control active calls where your API key has the required
+              permissions.
+            </p>
+            <div class="api-endpoint">
+              <em class="post">POST</em><code>/calls/{call_id}/transfer</code
+              ><span>Transfer a call</span>
+            </div>
+          </section>
+          <section id="contacts" class="api-detail-section">
+            <h2>Contacts</h2>
+            <div class="api-endpoint">
+              <em class="get">GET</em><code>/contacts</code
+              ><span>List contacts</span>
+            </div>
+            <div class="api-endpoint">
+              <em class="post">POST</em><code>/contacts</code
+              ><span>Create a contact</span>
+            </div>
+          </section>
+          <section id="companies" class="api-detail-section">
+            <h2>Companies</h2>
+            <div class="api-endpoint">
+              <em class="get">GET</em><code>/companies</code
+              ><span>List companies</span>
+            </div>
+          </section>
+          <section id="tickets" class="api-detail-section">
+            <h2>Tickets</h2>
+            <div class="api-endpoint">
+              <em class="get">GET</em><code>/tickets</code
+              ><span>List tickets</span>
+            </div>
+            <div class="api-endpoint">
+              <em class="post">POST</em><code>/tickets</code
+              ><span>Create a ticket</span>
+            </div>
+          </section>
+          <section id="agents" class="api-detail-section">
+            <h2>Agents</h2>
+            <div class="api-endpoint">
+              <em class="get">GET</em><code>/agents</code
+              ><span>List agents</span>
+            </div>
+          </section>
+          <section id="people" class="api-detail-section">
+            <h2>People and roles</h2>
+            <p>
+              Manage workspace users and roles when enabled for your account.
+            </p>
+          </section>
+          <section id="queues" class="api-detail-section">
+            <h2>Queues and groups</h2>
+            <p>Read queue status, memberships and groups.</p>
+          </section>
+          <section id="phone-numbers" class="api-detail-section">
+            <h2>Phone numbers</h2>
+            <p>Read assigned phone numbers and routing information.</p>
+          </section>
+          <section id="ivr" class="api-detail-section">
+            <h2>IVR menus</h2>
+            <p>Read interactive voice response menu configuration.</p>
+          </section>
+          <section id="schedules" class="api-detail-section">
+            <h2>Schedules and blacklist</h2>
+            <p>Read schedules, holidays and blocked numbers.</p>
+          </section>
+          <section id="audio-library" class="api-detail-section">
+            <h2>Audio library</h2>
+            <p>Manage audio assets where the API supports it.</p>
+          </section>
+          <section id="voicemail" class="api-detail-section">
+            <h2>Voicemail and callbacks</h2>
+            <p>Read voicemail messages and callback tasks.</p>
+          </section>
+          <section id="campaigns" class="api-detail-section">
+            <h2>Campaigns</h2>
+            <p>
+              Read and manage outbound campaigns according to your account
+              permissions.
+            </p>
+          </section>
+          <section id="statistics" class="api-detail-section">
+            <h2>Statistics</h2>
+            <p>Read reporting and queue statistics for dashboards.</p>
+          </section>
+
+          <section id="sdk-introduction" class="api-detail-section">
+            <h2>Web SDK · Introduction</h2>
+            <p>
+              Embed a browser-based phone for an authenticated agent using a
+              short-lived token generated by your server.
+            </p>
+          </section>
+          <section id="starter-project" class="api-detail-section">
+            <h2>Starter project</h2>
+            <p>
+              Start with the sample Web SDK project and configure your app
+              credentials server-side.
+            </p>
+          </section>
+          <section id="ready-made-phone" class="api-detail-section">
+            <h2>Ready-made phone</h2>
+            <p>
+              Use a prebuilt phone interface to add calling to your workspace
+              application.
+            </p>
+          </section>
+          <section id="phone-screen" class="api-detail-section">
+            <h2>Your own phone screen</h2>
+            <p>
+              Build a custom calling interface using the SDK events and controls
+              available to your account.
+            </p>
+          </section>
+          <section id="token-endpoint" class="api-detail-section">
+            <h2>Your token endpoint</h2>
+            <p>
+              Create a server endpoint that authenticates the current user and
+              returns a short-lived Web SDK token.
+            </p>
+          </section>
+          <section id="recipes" class="api-detail-section">
+            <h2>Recipes</h2>
+            <p>
+              Explore common integration patterns for click-to-call, call status
+              updates and CRM synchronization.
+            </p>
+          </section>
+        </article>
+        <aside class="api-toc">
+          <b>ON THIS PAGE</b><a href="#quick-start">Quick start</a
+          ><a href="#reference">Reference</a>
+        </aside>
+      </main>
+    </div>
+    <footer class="docs-footer">
+      <div>
+        <b>Clikinn</b>
+        <p>Cloud contact centre for teams that love the phone.</p>
+        <a href="mailto:sales@clikinn.com">sales@clikinn.com</a>
+      </div>
+      <div>
+        <b>Product</b><a href="index.html#product">Tour</a
+        ><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a
+        ><a href="index.html#contact">Book a demo</a>
+      </div>
+      <div>
+        <b>Learn</b><a href="docs.html">Docs</a
+        ><a href="automations.html">Automations</a
+        ><a href="api.html">API reference</a
+        ><a href="webhooks.html">Webhooks</a>
+      </div>
+      <div>
+        <b>Your account</b><a href="index.html#login">Sign in</a
+        ><a href="index.html#signup">Create an account</a>
+      </div>
+      <small
+        >© <span class="current-year"></span> Clikinn. All rights
+        reserved.</small
+      >
+    </footer>
+    <script src="js/docs.js"></script>
+    <script>
+      document.querySelectorAll('.copy-code').forEach(btn =>
+        btn.addEventListener('click', async () => {
+          const text =
+            btn.dataset.copy ||
+            btn.closest('.api-code-block')?.querySelector('code')?.innerText ||
+            ''
+          try {
+            await navigator.clipboard.writeText(text)
+            btn.textContent = 'Copied'
+            setTimeout(() => (btn.textContent = 'Copy'), 1300)
+          } catch {
+            btn.textContent = 'Select code'
+          }
+        })
+      )
+      const filter = document.querySelector('.api-sidebar-filter')
+    </script>
+  </body>
+</html>
