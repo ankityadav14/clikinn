@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#131313" />
+    <title>Webhooks · Clikinn</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/docs-pages.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/docs-type.css" />
+  </head>
+  <body class="docs-page">
+    <header class="site-header docs-header">
+      <a class="brand" href="index.html#home" aria-label="Clikinn home"
+        ><img src="assets/clikinn-on-dark.webp" alt="Clikinn"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#product">Product</a
+        ><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a
+        ><a href="docs.html" class="">Docs</a
+        ><a href="api.html" class="">API</a>
+      </nav>
+      <div class="header-actions">
+        <label class="docs-search"
+          ><span>⌕</span
+          ><input
+            type="search"
+            id="docsSearch"
+            placeholder="Search docs..."
+          /><kbd>⌘ K</kbd></label
+        ><button
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          ◐</button
+        ><a class="text-link" href="index.html#login">Sign in</a
+        ><a class="button button-small button-light" href="index.html#signup"
+          >Start free trial <span>→</span></a
+        >
+      </div>
+      <button
+        class="menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+    <div class="docs-shell">
+      <aside class="docs-nav">
+        <div class="sidebar-search">
+          <span>⌕</span
+          ><input
+            type="search"
+            class="sidebar-filter"
+            placeholder="Find a page"
+          />
+        </div>
+        <div class="sidebar-group">
+          <small>START HERE</small><a class="" href="docs.html">Overview</a
+          ><a class="" href="docs.html#guides">Guides</a>
+        </div>
+        <div class="sidebar-group">
+          <small>FOR DEVELOPERS</small
+          ><a class="" href="api.html">API reference</a
+          ><a class="active" href="webhooks.html">Webhooks</a>
+        </div>
+        <div class="sidebar-group">
+          <small>WORKFLOWS</small
+          ><a class="" href="automations.html">Automations</a>
+        </div>
+        <div class="docs-nav-note">
+          Need help?
+          <a href="index.html#contact">Write to support@clikinn.com →</a>
+        </div>
+      </aside>
+      <main class="docs-main">
+        <article class="docs-article">
+          <div class="docs-breadcrumb">
+            <span>Documentation</span><span>›</span><b>Webhooks</b>
+          </div>
+          <h1>Webhooks</h1>
+          <p class="docs-lead">
+            Receive event notifications and keep your systems in sync with
+            Clikinn.
+          </p>
+          <div class="api-notice">
+            <b>Workspace availability</b>
+            <p>
+              Event names, signature headers, retry schedules and delivery
+              guarantees must be confirmed against the webhook service enabled
+              for your workspace.
+            </p>
+          </div>
+          <section id="overview" class="docs-section">
+            <h2>Overview</h2>
+            <p>
+              Webhooks notify your application when supported events occur in
+              Clikinn. They can sync call activity, update a CRM timeline or
+              start a follow-up workflow.
+            </p>
+          </section>
+          <section id="setup" class="docs-section">
+            <h2>Set up an endpoint</h2>
+            <div class="step-card">
+              <b>1. Expose an HTTPS endpoint</b>
+              <p>Create a server-side route that can receive POST requests.</p>
+            </div>
+            <div class="step-card">
+              <b>2. Register the endpoint</b>
+              <p>
+                Add its URL and select supported event types in your developer
+                settings.
+              </p>
+            </div>
+            <div class="step-card">
+              <b>3. Verify each delivery</b>
+              <p>
+                Validate the signature using the signing secret supplied by the
+                service. Reject invalid requests.
+              </p>
+            </div>
+            <div class="step-card">
+              <b>4. Process safely</b>
+              <p>
+                Acknowledge valid deliveries promptly, process work
+                asynchronously and make handlers idempotent.
+              </p>
+            </div>
+          </section>
+          <section id="events" class="docs-section">
+            <h2>Events</h2>
+            <p>
+              The exact event catalogue depends on the webhook service enabled
+              for your workspace. Ask your Clikinn administrator for the current
+              event names and payload schemas.
+            </p>
+          </section>
+          <section id="security" class="docs-section">
+            <h2>Security and retries</h2>
+            <p>
+              Use HTTPS, verify signatures, protect signing secrets and design
+              for duplicate delivery. Confirm retry and timeout behavior in your
+              workspace documentation.
+            </p>
+          </section>
+        </article>
+        <aside class="docs-toc">
+          <b>ON THIS PAGE</b><a href="#overview">Overview</a
+          ><a href="#setup">Set up an endpoint</a><a href="#events">Events</a
+          ><a href="#security">Security and retries</a>
+        </aside>
+      </main>
+    </div>
+    <footer class="docs-footer">
+      <div>
+        <b>Clikinn</b>
+        <p>Cloud contact centre for teams that love the phone.</p>
+        <a href="mailto:sales@clikinn.com">sales@clikinn.com</a>
+      </div>
+      <div>
+        <b>Product</b><a href="index.html#product">Tour</a
+        ><a href="index.html#pricing">Pricing</a
+        ><a href="index.html#faq">FAQ</a>
+      </div>
+      <div>
+        <b>Learn</b><a href="docs.html">Docs</a
+        ><a href="automations.html">Automations</a
+        ><a href="api.html">API reference</a
+        ><a href="webhooks.html">Webhooks</a>
+      </div>
+      <div>
+        <b>Your account</b><a href="index.html#login">Sign in</a
+        ><a href="index.html#signup">Create an account</a>
+      </div>
+      <small
+        >© <span class="current-year"></span> Clikinn. All rights
+        reserved.</small
+      >
+    </footer>
+    <script src="js/docs.js"></script>
+  </body>
+</html>

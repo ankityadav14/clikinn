@@ -1,0 +1,188 @@
+/* =========================================================
+   Clikinn – Docs / API typography + footer (loads after docs-pages.css)
+   Fixes: tiny 9–12px text, Arial-looking headings when Manrope
+   hasn't loaded, and a cramped footer that didn't match the site.
+   ========================================================= */
+body.docs-page {
+  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.docs-page h1,
+body.docs-page h2,
+body.docs-page h3,
+body.docs-page h4 {
+  font-family: Manrope, 'DM Sans', system-ui, -apple-system, 'Segoe UI', Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+body.docs-page button,
+body.docs-page input {
+  font-family: inherit;
+}
+
+/* ---- reading text ---- */
+body.docs-page :is(.docs-article, .api-content) :is(p, li) {
+  font-size: 15px;
+  line-height: 1.75;
+}
+body.docs-page .docs-lead,
+body.docs-page .api-intro-copy p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+body.docs-page .docs-breadcrumb {
+  font-size: 13px;
+}
+body.docs-page .docs-article h2,
+body.docs-page .api-content h2 {
+  font-size: clamp(24px, 2.2vw, 28px);
+  line-height: 1.2;
+}
+body.docs-page .docs-article h3,
+body.docs-page .api-content h3 {
+  font-size: 19px;
+}
+body.docs-page
+  :is(.getting-card, .guide-card, .step-card, .api-resource-card, .api-info-card)
+  p,
+body.docs-page :is(.guide-card, .api-resource-card) span {
+  font-size: 14px;
+  line-height: 1.65;
+}
+body.docs-page
+  :is(.getting-card, .guide-card, .api-resource-card)
+  :is(h2, h3, b) {
+  font-size: 17px;
+}
+body.docs-page .api-kicker,
+body.docs-page .api-small-note,
+body.docs-page .api-notice {
+  font-size: 13px;
+}
+body.docs-page .api-notice p {
+  font-size: 14px;
+}
+
+/* ---- sidebar / toc / search ---- */
+body.docs-page :is(.sidebar-group, .api-side-group) a,
+body.docs-page :is(.docs-nav, .api-sidebar, .api-subnav) a {
+  font-size: 14px;
+  line-height: 1.4;
+}
+body.docs-page :is(.sidebar-group, .api-side-group) :is(b, small, h4) {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+body.docs-page
+  :is(.docs-nav-note, .docs-help, .api-sidebar-help, .api-sidebar-intro) {
+  font-size: 13px;
+  line-height: 1.6;
+}
+body.docs-page :is(.docs-toc, .api-toc) a {
+  font-size: 13.5px;
+}
+body.docs-page :is(.docs-toc, .api-toc) :is(b, span, small) {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+body.docs-page
+  :is(.docs-search, .sidebar-search, .sidebar-filter)
+  :is(input, span) {
+  font-size: 14px;
+}
+
+/* ---- code ---- */
+body.docs-page :is(pre, code) {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+}
+body.docs-page pre {
+  font-size: 13px;
+  line-height: 1.75;
+}
+body.docs-page code {
+  font-size: 13px;
+}
+body.docs-page :is(.api-code-toolbar, .code-head) {
+  font-size: 12px;
+}
+body.docs-page .copy-code {
+  font-size: 12px;
+  padding: 5px 11px;
+}
+body.docs-page :is(.api-endpoint, .method-list) :is(code, span) {
+  font-size: 13px;
+}
+body.docs-page :is(.get, .post, .put, .patch, .delete) {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+body.docs-page .step-number {
+  font-size: 13px;
+}
+body.docs-page :is(.api-openapi-button, .api-base-actions a) {
+  font-size: 13px;
+}
+
+/* ---- footer (same centered 1380px container as the header) ---- */
+body.docs-page .docs-footer {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 32px 40px;
+  padding: 56px max(24px, calc((100% - 1380px) / 2)) 30px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a29fab;
+  background: #0a0a0c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.docs-page .docs-footer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+body.docs-page .docs-footer b {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1eff4;
+  margin-bottom: 2px;
+}
+body.docs-page .docs-footer p {
+  font-size: 14px;
+  max-width: 290px;
+  margin: 0;
+  line-height: 1.65;
+}
+body.docs-page .docs-footer a {
+  font-size: 14px;
+  color: #a29fab;
+  transition: color 0.2s;
+}
+body.docs-page .docs-footer a:hover {
+  color: #fff;
+}
+body.docs-page .docs-footer > small,
+body.docs-page .docs-footer .current-year {
+  font-size: 13px;
+  color: #7f7c88;
+}
+body.docs-page .docs-footer > small {
+  grid-column: 1/-1;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 760px) {
+  body.docs-page .docs-footer {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+    padding: 44px 20px 26px;
+  }
+  body.docs-page .docs-footer > div:first-child {
+    grid-column: 1/-1;
+  }
+}
